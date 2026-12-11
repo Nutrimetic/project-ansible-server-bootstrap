@@ -40,28 +40,6 @@ The bootstrap process is divided into four main phases:
    - Hand over server management to Ansible.
    - Apply configuration changes through the Ansible repository.
 
-## Repository Structure
-
-```text
-project-ansible-server-bootstrap/
-├── cloud-init/
-│   ├── user-data
-│   └── meta-data
-│
-├── systemd/
-│   └── ansible-bootstrap.service
-│
-├── scripts/
-│   └── prepare-raspberry.sh
-│
-├── docs/
-│
-├── .gitignore
-└── README.md
-```
-
-The structure may evolve as the bootstrap process is implemented.
-
 ## Related Repository
 
 The bootstrap process retrieves the operational Ansible configuration from:
