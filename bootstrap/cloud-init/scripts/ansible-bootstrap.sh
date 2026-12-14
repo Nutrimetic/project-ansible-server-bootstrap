@@ -3,9 +3,9 @@
 set -eu
 
 VENV_PATH="/opt/ansible-venv"
-REPO_PATH="/opt/ansible-bootstrap"
+REPO_PATH="/opt/ansible-homelab"
 REPO_URL="https://github.com/Nutrimetic/project-ansible-homelab.git"
-ANSIBLE_VERSION="X.Y.Z"
+ANSIBLE_VERSION="2.21.7"
 
 # Create the Python virtual environment 
 if [ ! -x "$VENV_PATH/bin/python" ]; then
@@ -25,7 +25,7 @@ if ! "$VENV_PATH/bin/python" -m pip install --upgrade pip; then
     echo "ERROR: Unable to update pip" >&2
     exit 1
 fi
-if ! "$VENV_PATH/bin/python" -m pip install ansible=="$ANSIBLE_VERSION"; then
+if ! "$VENV_PATH/bin/python" -m pip install ansible-core=="$ANSIBLE_VERSION"; then
     echo "ERROR: Unable to install ansible" >&2
     exit 1
 fi
@@ -73,6 +73,13 @@ else
         exit 1
     fi
 fi
+
+if [ ! -f "$REPO_PATH/playbooks/bootstrap/bootstrap.yaml" ]; then
+    echo "ERROR: Bootstrap playbook not found" >&2
+    exit 1
+fi
+
+cd "$REPO_PATH"
 
 # Execute the bootstrap playbook
 if ! "$VENV_PATH/bin/ansible-playbook" \
