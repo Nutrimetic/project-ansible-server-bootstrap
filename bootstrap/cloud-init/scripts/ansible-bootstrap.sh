@@ -5,6 +5,7 @@ set -eu
 VENV_PATH="/opt/ansible-venv"
 REPO_PATH="/opt/ansible-bootstrap"
 REPO_URL="https://github.com/Nutrimetic/project-ansible-homelab.git"
+ANSIBLE_VERSION="X.Y.Z"
 
 # Create the Python virtual environment 
 if [ ! -x "$VENV_PATH/bin/python" ]; then
@@ -13,20 +14,30 @@ if [ ! -x "$VENV_PATH/bin/python" ]; then
         exit 1
     fi
 fi
+# Verify that the venv environment is working
+if ! "$VENV_PATH/bin/python" -c 'import sys; sys.exit(sys.prefix == sys.base_prefix)'; then
+    echo "ERROR: The python venv has not been created properly" >&2
+    exit 1
+fi
 
 # Install Ansible
 if ! "$VENV_PATH/bin/python" -m pip install --upgrade pip; then
     echo "ERROR: Unable to update pip" >&2
     exit 1
 fi
-if ! "$VENV_PATH/bin/python" -m pip install ansible; then
+if ! "$VENV_PATH/bin/python" -m pip install ansible=="$ANSIBLE_VERSION"; then
     echo "ERROR: Unable to install ansible" >&2
+    exit 1
+fi
+
+if [ ! -x "$VENV_PATH/bin/ansible-playbook" ]; then
+    echo "ERROR: ansible-playbook is not available" >&2
     exit 1
 fi
 
 # Clone the Ansible repository
 if [ ! -d "$REPO_PATH/.git" ]; then
-    if ! git clone "$REPO_URL" "$REPO_PATH"; then
+    if ! git clone --branch main "$REPO_URL" "$REPO_PATH"; then
         echo "ERROR: Unable to clone the git repository" >&2
         exit 1
     fi
@@ -41,8 +52,23 @@ else
         echo "ERROR: Unexpected repository origin: $REMOTE_URL" >&2
         exit 1
     fi
+
+    if ! CURRENT_BRANCH=$(git -C "$REPO_PATH" branch --show-current); then
+        echo "ERROR: Unable to get the current branch name" >&2
+        exit 1
+    fi
+
+    if [ "$CURRENT_BRANCH" != 'main' ]; then
+        echo "ERROR: The git branch is not main" >&2
+        exit 1
+    fi
+
+    if ! git -C "$REPO_PATH" fetch origin; then
+        echo "ERROR: Unable to fetch the latest changes within git repository" >&2
+        exit 1
+    fi
         
-    if ! git -C "$REPO_PATH" pull --ff-only; then
+    if ! git -C "$REPO_PATH" merge --ff-only origin/main; then
         echo "ERROR: Unable to update the local git repository" >&2
         exit 1
     fi
