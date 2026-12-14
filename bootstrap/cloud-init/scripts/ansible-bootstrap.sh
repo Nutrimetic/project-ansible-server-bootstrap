@@ -5,6 +5,7 @@ set -eu
 VENV_PATH="/opt/ansible-venv"
 REPO_PATH="/opt/ansible-homelab"
 REPO_URL="https://github.com/Nutrimetic/project-ansible-homelab.git"
+PLAYBOOK_PATH="$REPO_PATH/playbooks/bootstrap/bootstrap.yaml"
 ANSIBLE_VERSION="2.21.7"
 
 # Create the Python virtual environment 
@@ -37,6 +38,11 @@ fi
 
 # Clone the Ansible repository
 if [ ! -d "$REPO_PATH/.git" ]; then
+    if [ -e "$REPO_PATH" ]; then
+        echo "ERROR: Repository path exists but is not a git repository" >&2
+        exit 1
+    fi
+
     if ! git clone --branch main "$REPO_URL" "$REPO_PATH"; then
         echo "ERROR: Unable to clone the git repository" >&2
         exit 1
@@ -74,16 +80,16 @@ else
     fi
 fi
 
-if [ ! -f "$REPO_PATH/playbooks/bootstrap/bootstrap.yaml" ]; then
+if [ ! -f "$PLAYBOOK_PATH" ]; then
     echo "ERROR: Bootstrap playbook not found" >&2
     exit 1
 fi
 
+# We go in the right directory to launch ansible. It s useful so that ansible find the ansible.cfg in the current directory
 cd "$REPO_PATH"
 
 # Execute the bootstrap playbook
-if ! "$VENV_PATH/bin/ansible-playbook" \
-    "$REPO_PATH/playbooks/bootstrap/bootstrap.yaml"; then
+if ! "$VENV_PATH/bin/ansible-playbook" "$PLAYBOOK_PATH"; then
     echo "ERROR: Unable to execute ansible on bootstrap playbook" >&2
     exit 1
 fi
