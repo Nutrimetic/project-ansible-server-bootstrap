@@ -90,3 +90,9 @@ if [ ! -f "$PLAYBOOK_PATH" ]; then
     echo "ERROR: Bootstrap playbook not found" >&2
     exit 1
 fi
+
+# Downloading the required dependency
+if ! "$VENV_PATH/bin/ansible-galaxy" collection install -r "$REPO_PATH/requirements.yml"; then
+    echo "ERROR: Unable to install Ansible collections" >&2
+    exit 1
+fi
