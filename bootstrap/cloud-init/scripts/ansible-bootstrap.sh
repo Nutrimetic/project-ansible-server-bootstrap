@@ -87,9 +87,3 @@ fi
 
 # We go in the right directory to launch ansible. It s useful so that ansible find the ansible.cfg in the current directory
 cd "$REPO_PATH"
-
-# Execute the bootstrap playbook
-if ! "$VENV_PATH/bin/ansible-playbook" "$PLAYBOOK_PATH"; then
-    echo "ERROR: Unable to execute ansible on bootstrap playbook" >&2
-    exit 1
-fi
