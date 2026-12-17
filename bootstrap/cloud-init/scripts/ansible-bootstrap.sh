@@ -21,6 +21,12 @@ if ! "$VENV_PATH/bin/python" -c 'import sys; sys.exit(sys.prefix == sys.base_pre
     exit 1
 fi
 
+# Create ansible log dir
+if ! install -d -m 0750 /var/log/ansible; then
+    echo "ERROR: Cannot create the /var/log/ansible directory" >&2
+    exit 1
+fi
+
 # Install Ansible
 if ! "$VENV_PATH/bin/python" -m pip install --upgrade pip; then
     echo "ERROR: Unable to update pip" >&2
@@ -84,6 +90,3 @@ if [ ! -f "$PLAYBOOK_PATH" ]; then
     echo "ERROR: Bootstrap playbook not found" >&2
     exit 1
 fi
-
-# We go in the right directory to launch ansible. It s useful so that ansible find the ansible.cfg in the current directory
-cd "$REPO_PATH"
