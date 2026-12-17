@@ -24,4 +24,4 @@ write_files:
 
 runcmd:
   - systemctl daemon-reload
-  - systemctl start ansible-bootstrap.service
+  - systemctl start ansible-playbook.service
