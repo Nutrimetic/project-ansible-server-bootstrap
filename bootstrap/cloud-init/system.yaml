@@ -17,6 +17,11 @@ write_files:
       uri: https://raw.githubusercontent.com/Nutrimetic/project-ansible-server-bootstrap/main/bootstrap/cloud-init/systemd/ansible-bootstrap.service
     permissions: '0644'
 
+  - path: /etc/systemd/system/ansible-playbook.service
+    source:
+      uri: https://raw.githubusercontent.com/Nutrimetic/project-ansible-server-bootstrap/main/bootstrap/cloud-init/systemd/ansible-playbook.service
+    permissions: '0644'
+
 runcmd:
   - systemctl daemon-reload
   - systemctl start ansible-bootstrap.service
