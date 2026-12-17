@@ -1,1 +1,8 @@
-To do
+[Unit]
+Description=Ansible Homelab bootstrap
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/ansible-venv/bin/ansible-playbook /opt/ansible-homelab/playbooks/bootstrap/bootstrap.yaml
