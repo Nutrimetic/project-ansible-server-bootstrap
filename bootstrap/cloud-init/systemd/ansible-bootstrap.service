@@ -1,0 +1,9 @@
+[Unit]
+Description=Ansible Homelab Bootstrap
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/ansible-bootstrap.sh
