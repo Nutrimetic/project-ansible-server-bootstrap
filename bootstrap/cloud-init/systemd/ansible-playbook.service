@@ -7,3 +7,7 @@ After=ansible-bootstrap.service
 Type=oneshot
 WorkingDirectory=/opt/ansible-homelab
 ExecStart=/opt/ansible-venv/bin/ansible-playbook /opt/ansible-homelab/playbooks/bootstrap/bootstrap.yaml
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ansible-playbook
+SyslogLevelPrefix=yes
