@@ -74,11 +74,7 @@ Public SSH keys and non-sensitive configuration values may be stored in the repo
 
 ## Status
 
-**Work in progress**
-
-The bootstrap architecture is currently being designed and implemented.
-
-Features and documentation will be updated as the provisioning workflow becomes operational.
+To use this repo, you just need to add ds=nocloud;s=https://raw.githubusercontent.com/Nutrimetic/project-ansible-server-bootstrap/main/bootstrap/seed/ to the /boot/firmware/cmdline.txt
 
 ## License
 
