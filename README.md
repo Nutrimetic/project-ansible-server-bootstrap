@@ -16,29 +16,29 @@ The bootstrap process relies on:
 
 ## Architecture
 
-The bootstrap process is divided into four main phases:
+The bootstrap process is designed to prepare a fresh Ubuntu Server installation for Ansible-based configuration management.
 
-1. **Prepare boot media**
-   - Write the Ubuntu Server image using Raspberry Pi Imager.
-   - Provide the cloud-init configuration files.
+It is organized into distinct layers, each with a clearly defined responsibility:
 
-2. **Cloud-init initialization**
-   - Configure the initial bootstrap account.
-   - Configure SSH access.
-   - Install Git and Ansible.
-   - Retrieve the Ansible configuration repository.
-   - Install and enable the bootstrap systemd service.
+Operating system: Provides the underlying Linux environment.
 
-3. **Ansible bootstrap**
-   - Execute the initial Ansible playbook.
-   - Create permanent user accounts.
-   - Configure SSH and system settings.
-   - Validate the configuration.
-   - Remove or disable the temporary bootstrap account.
+cloud-init: Handles initial system provisioning and prepares the environment required by the bootstrap process.
 
-4. **Normal operation**
-   - Hand over server management to Ansible.
-   - Apply configuration changes through the Ansible repository.
+systemd: Orchestrates the execution of the bootstrap service.
+
+Bootstrap scripts: Install and configure the Ansible execution environment, retrieve the infrastructure automation repository and prepare its execution.
+
+Ansible: Takes responsibility for the actual server and infrastructure configuration.
+
+Separation of responsibilities
+
+This repository is strictly focused on preparing the system to run Ansible.
+
+It provides the tooling, dependencies and execution environment required to bootstrap the machine. It does not contain the infrastructure configuration itself.
+
+The Ansible playbooks, roles, inventories and related configuration are maintained separately in project-ansible-homelab.
+
+This separation keeps the bootstrap mechanism independent from the infrastructure it initializes, making both projects easier to maintain and evolve independently.
 
 ## Related Repository
 
