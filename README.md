@@ -19,20 +19,15 @@ For home lab deployments using bare-metal hardware, the current target platform 
 ![Diagramme général](img/general_diagram.png)
 
 The bootstrap process is designed to prepare a fresh Ubuntu Server installation for Ansible-based configuration management.
-
 It is organized into distinct layers, each with a clearly defined responsibility:
 
-Operating system: Provides the underlying Linux environment.
+- **Operating system** – : Provides the underlying Linux environment.
+- **cloud-init** – : Handles initial system provisioning and prepares the environment required by the bootstrap process.
+- **systemd** – : Orchestrates the execution of the bootstrap service.
+- **Bootstrap scripts** – : Install and configure the Ansible execution environment, retrieve the infrastructure automation repository and prepare its execution.
+- **Ansible** – : Takes responsibility for the actual server and infrastructure configuration.
 
-cloud-init: Handles initial system provisioning and prepares the environment required by the bootstrap process.
-
-systemd: Orchestrates the execution of the bootstrap service.
-
-Bootstrap scripts: Install and configure the Ansible execution environment, retrieve the infrastructure automation repository and prepare its execution.
-
-Ansible: Takes responsibility for the actual server and infrastructure configuration.
-
-Separation of responsibilities
+### Separation of responsibilities
 
 This repository is strictly focused on preparing the system to run Ansible.
 
