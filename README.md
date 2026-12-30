@@ -14,6 +14,32 @@ The bootstrap process relies on:
 For home lab deployments using bare-metal hardware, the current target platform is:
 - **Raspberry Pi Imager** –  Operating system installation and initial boot media preparation.
 
+
+## Getting Started
+
+### Prerequisites
+
+- A Raspberry Pi (current target platform), or any devices.
+- Ubuntu Server installed on the boot media.
+- Network connectivity during the initial boot.
+
+### Boot configuration
+
+Configure cloud-init to retrieve its seed files from this repository.
+Append the following parameter to /boot/firmware/cmdline.txt:
+
+```bash
+ds=nocloud;s=https://raw.githubusercontent.com/Nutrimetic/project-ansible-server-bootstrap/main/bootstrap/seed/
+```
+
+Keep the existing kernel command-line parameters. The file must remain on a single line.
+
+### First boot
+
+On the first boot, cloud-init retrieves the seed files and applies the initial configuration.
+The bootstrap service then prepares the Ansible execution environment and retrieves the infrastructure automation repository.
+Once completed, the machine is ready to act as an Ansible control node.
+
 ## Architecture
 
 The bootstrap process is organized into four main layers, each with a clearly defined responsibility:
@@ -35,34 +61,7 @@ The Ansible playbooks, roles, inventories and related configuration are maintain
 
 This separation keeps the bootstrap mechanism independent from the infrastructure it initializes, making both projects easier to maintain and evolve independently.
 
-## Design Principles
-
-The project follows a few fundamental principles:
-
-- **Reproducibility:** A fresh server should be deployable using a documented and repeatable process.
-- **Automation:** Minimize manual intervention during initial provisioning.
-- **Separation of responsibilities:** cloud-init handles initial provisioning, while Ansible manages the server configuration.
-- **Idempotency:** Ansible configuration should be safe to execute repeatedly.
-- **Security:** Avoid storing private keys, passwords or sensitive credentials in the repository.
-- **Maintainability:** Keep the bootstrap mechanism simple, modular and easy to troubleshoot.
-
-## Security Considerations
-
-The repository may contain public configuration files required for initial provisioning.
-
-Sensitive information must never be committed to Git, including:
-
-- SSH private keys.
-- Passwords.
-- Personal access tokens.
-- Other authentication credentials.
-
-Public SSH keys and non-sensitive configuration values may be stored in the repository.
-
-## Status
-
-To use this repo, you just need to add ds=nocloud;s=https://raw.githubusercontent.com/Nutrimetic/project-ansible-server-bootstrap/main/bootstrap/seed/ to the /boot/firmware/cmdline.txt
-
 ## License
 
-To be defined.
+This project is licensed under the MIT License.
+See the [LICENSE](LICENSE) file for details.
