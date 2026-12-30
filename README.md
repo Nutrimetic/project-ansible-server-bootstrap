@@ -16,6 +16,8 @@ For home lab deployments using bare-metal hardware, the current target platform 
 
 ## Architecture
 
+![Diagramme général](img/general_diagram.png)
+
 The bootstrap process is designed to prepare a fresh Ubuntu Server installation for Ansible-based configuration management.
 
 It is organized into distinct layers, each with a clearly defined responsibility:
