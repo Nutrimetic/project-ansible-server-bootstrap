@@ -25,3 +25,10 @@ The roadmap is indicative and does not represent a fixed development schedule. I
 
 - [ ] Add automated tests for bootstrap scripts.
 - [ ] Document the provisioning workflow and systemd orchestration mechanisms.
+
+## Continuous Integration
+
+- [ ] Set up GitHub Actions to run ShellCheck on bootstrap scripts.
+- [ ] Add automated shell script formatting checks using shfmt.
+- [ ] Validate systemd unit files using systemd-analyze verify.
+- [ ] Run CI checks on every push and pull request targeting `main`.
