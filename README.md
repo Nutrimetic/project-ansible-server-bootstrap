@@ -2,17 +2,17 @@
 
 ## Overview
 
-This repository contains the automation and configuration required to bootstrap and initially provision Ansible servers.
-
-The goal is to provide a reproducible process for preparing a fresh Ubuntu Server installation on Raspberry Pi hardware and making it ready for Ansible-based configuration management.
+This repository contains the automation and configuration required to bootstrap and prepare Ansible control nodes.
+The goal is to provide a reproducible process for preparing a fresh Ubuntu Server installation and making it ready for Ansible-based configuration management.
 
 The bootstrap process relies on:
-
-- **Raspberry Pi Imager** – Operating system installation.
 - **cloud-init** – Initial system configuration and provisioning.
 - **systemd** – Bootstrap service execution.
 - **Git** – Retrieval of the Ansible configuration repository.
 - **Ansible** – Final server configuration and ongoing management.
+
+For home lab deployments using bare-metal hardware, the current target platform is:
+- **Raspberry Pi Imager** –  Operating system installation and initial boot media preparation.
 
 ## Architecture
 
