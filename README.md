@@ -19,7 +19,7 @@ For home lab deployments using bare-metal hardware, the current target platform 
 
 ### Prerequisites
 
-- A Raspberry Pi (current target platform), or any devices.
+- A Raspberry Pi (currently the only tested platform).
 - Ubuntu Server installed on the boot media.
 - Network connectivity during the initial boot.
 
@@ -28,7 +28,7 @@ For home lab deployments using bare-metal hardware, the current target platform 
 Configure cloud-init to retrieve its seed files from this repository.
 Append the following parameter to /boot/firmware/cmdline.txt:
 
-```bash
+```text
 ds=nocloud;s=https://raw.githubusercontent.com/Nutrimetic/project-ansible-server-bootstrap/main/bootstrap/seed/
 ```
 
@@ -60,6 +60,10 @@ It provides the tooling, dependencies and execution environment required to boot
 The Ansible playbooks, roles, inventories and related configuration are maintained separately in **[project-ansible-homelab](https://github.com/Nutrimetic/project-ansible-homelab)**.
 
 This separation keeps the bootstrap mechanism independent from the infrastructure it initializes, making both projects easier to maintain and evolve independently.
+
+## Future Improvements
+
+See [ROADMAP.md](ROADMAP.md) for planned improvements and potential future developments.
 
 ## License
 
